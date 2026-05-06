@@ -2,26 +2,7 @@
 Changelog for package rviz_rendering_tests
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-15.3.0 (2026-11-24)
--------------------
-* Fix index buffer overflow for meshes with more than 65535 faces and 16 bit indices (`#1914 <https://github.com/ros2/rviz/issues/1914>`_) (`#1918 <https://github.com/ros2/rviz/issues/1918>`_)
-* Contributors: mergify[bot]
-
-15.2.7 (2026-10-09)
--------------------
-
-15.2.6 (2026-09-02)
--------------------
-* Support per-vertex mesh colors in the assimp loader (`#1811 <https://github.com/ros2/rviz/issues/1811>`_) (`#1813 <https://github.com/ros2/rviz/issues/1813>`_)
-* Contributors: mergify[bot]
-
-15.2.5 (2026-07-14)
--------------------
-
-15.2.4 (2026-06-12)
--------------------
-
-15.2.3 (2026-05-16)
+16.0.0 (2026-05-06)
 -------------------
 
 15.2.2 (2026-04-24)

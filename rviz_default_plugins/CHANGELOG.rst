@@ -2,39 +2,7 @@
 Changelog for package rviz_default_plugins
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-15.3.0 (2026-11-24)
--------------------
-* Destroy point cloud transformers before their factory (`#1912 <https://github.com/ros2/rviz/issues/1912>`_) (`#1932 <https://github.com/ros2/rviz/issues/1932>`_)
-* addPoints(vector&&) overload (`#1863 <https://github.com/ros2/rviz/issues/1863>`_) (`#1922 <https://github.com/ros2/rviz/issues/1922>`_)
-* Contributors: mergify[bot]
-
-15.2.7 (2026-10-09)
--------------------
-
-15.2.6 (2026-09-02)
--------------------
-* Discover point cloud transports dynamically (`#1842 <https://github.com/ros2/rviz/issues/1842>`_) (`#1844 <https://github.com/ros2/rviz/issues/1844>`_)
-* Fix memory leaks related to OdometryDisplay (`#1833 <https://github.com/ros2/rviz/issues/1833>`_) (`#1838 <https://github.com/ros2/rviz/issues/1838>`_)
-* Contributors: mergify[bot]
-
-15.2.5 (2026-07-14)
--------------------
-* Use URDF visual material when it exists (`#1782 <https://github.com/ros2/rviz/issues/1782>`_) (`#1805 <https://github.com/ros2/rviz/issues/1805>`_)
-* Implement destructor for PointCloud2TransportDisplay to unsubscribe on destruction (`#1788 <https://github.com/ros2/rviz/issues/1788>`_) (`#1794 <https://github.com/ros2/rviz/issues/1794>`_)
-* Contributors: mergify[bot]
-
-15.2.4 (2026-06-12)
--------------------
-* Merge pull request `#1780 <https://github.com/ros2/rviz/issues/1780>`_ from ros2/mergify/bp/lyrical/pr-1775
-* Fix disabled displays (addresses `#1773 <https://github.com/ros2/rviz/issues/1773>`_) (`#1774 <https://github.com/ros2/rviz/issues/1774>`_) (`#1776 <https://github.com/ros2/rviz/issues/1776>`_)
-* Removed warning ros_image_texture.cpp (`#1775 <https://github.com/ros2/rviz/issues/1775>`_)
-* Make sure to disconnect subscription callback when unsubscribing (`#1742 <https://github.com/ros2/rviz/issues/1742>`_) (`#1743 <https://github.com/ros2/rviz/issues/1743>`_)
-* Fixed Unexpected pixels for mono Image (`#1718 <https://github.com/ros2/rviz/issues/1718>`_) (`#1764 <https://github.com/ros2/rviz/issues/1764>`_)
-* Fix when with pitch != width*BBP in Image Display (`#1719 <https://github.com/ros2/rviz/issues/1719>`_) (`#1760 <https://github.com/ros2/rviz/issues/1760>`_)
-* ogreQuaternionAngularDistance does not properly handle invalid quaternion input (`#1714 <https://github.com/ros2/rviz/issues/1714>`_) (`#1756 <https://github.com/ros2/rviz/issues/1756>`_)
-* Contributors: Alejandro Hernández Cordero, Skyler Medeiros, mergify[bot]
-
-15.2.3 (2026-05-16)
+16.0.0 (2026-05-06)
 -------------------
 
 15.2.2 (2026-04-24)

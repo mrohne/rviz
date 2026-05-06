@@ -2,32 +2,8 @@
 Changelog for package rviz_common
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-15.3.0 (2026-11-24)
+16.0.0 (2026-05-06)
 -------------------
-
-15.2.7 (2026-10-09)
--------------------
-* Removed _buf_cpu topic from Image display selection (backport `#1820 <https://github.com/ros2/rviz/issues/1820>`_) (`#1888 <https://github.com/ros2/rviz/issues/1888>`_)
-* Contributors: mergify[bot]
-
-15.2.6 (2026-09-02)
--------------------
-
-15.2.5 (2026-07-14)
--------------------
-* Refactor panel deletion logic in VisualizationFrame to prevent issues during bulk-clearing (`#1789 <https://github.com/ros2/rviz/issues/1789>`_) (`#1790 <https://github.com/ros2/rviz/issues/1790>`_)
-* Contributors: mergify[bot]
-
-15.2.4 (2026-06-12)
--------------------
-* Fix disabled displays (addresses `#1773 <https://github.com/ros2/rviz/issues/1773>`_) (`#1774 <https://github.com/ros2/rviz/issues/1774>`_) (`#1776 <https://github.com/ros2/rviz/issues/1776>`_)
-* SelectionManager::select Function Not Returning Empty Selection Result for Invalid Coordinates (`#1713 <https://github.com/ros2/rviz/issues/1713>`_) (`#1768 <https://github.com/ros2/rviz/issues/1768>`_)
-* Contributors: mergify[bot]
-
-15.2.3 (2026-05-16)
--------------------
-* Fixed Qcolor deprecation (`#1725 <https://github.com/ros2/rviz/issues/1725>`_) (`#1732 <https://github.com/ros2/rviz/issues/1732>`_)
-* Contributors: mergify[bot]
 
 15.2.2 (2026-04-24)
 -------------------
