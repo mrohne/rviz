@@ -30,10 +30,13 @@
 
 #include <gmock/gmock.h>
 
+#include <algorithm>
+#include <cmath>
 #include <memory>
 #include <vector>
 
 #include <Ogre.h>  // NOLINT
+#include <OgreTextureManager.h>  // NOLINT
 
 #include "sensor_msgs/image_encodings.hpp"
 
