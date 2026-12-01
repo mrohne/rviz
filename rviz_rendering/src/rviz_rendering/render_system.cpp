@@ -173,26 +173,26 @@ public:
     Ogre::Material * original_material, uint16_t,
     const Ogre::Renderable *) override
   {
-    RVIZ_RENDERING_LOG_INFO("handleSchemeNotFound: "+scheme_name+"::"+original_material->getName());
+    RVIZ_RENDERING_LOG_DEBUG("handleSchemeNotFound: "+scheme_name+"::"+original_material->getName());
     auto * generator = Ogre::RTShader::ShaderGenerator::getSingletonPtr();
     if (!generator) return nullptr;
     if (generator->createShaderBasedTechnique(*original_material, Ogre::MSN_DEFAULT, scheme_name)) {
-      RVIZ_RENDERING_LOG_INFO("handleSchemeNotFound: generator");
+      RVIZ_RENDERING_LOG_DEBUG("handleSchemeNotFound: generator");
       generator->validateMaterial(scheme_name, original_material->getName(), original_material->getGroup());
       for (auto * tech : original_material->getTechniques()) {
         if (tech->getSchemeName() == scheme_name) {
-          RVIZ_RENDERING_LOG_INFO("handleSchemeNotFound: success");
+          RVIZ_RENDERING_LOG_DEBUG("handleSchemeNotFound: success");
           return tech;
         }
       }
     }
     if (original_material->getNumTechniques() > 0) {
-      RVIZ_RENDERING_LOG_INFO("handleSchemeNotFound: fallback");
+      RVIZ_RENDERING_LOG_DEBUG("handleSchemeNotFound: fallback");
       generator->validateMaterial(scheme_name, original_material->getName(), original_material->getGroup());
-      RVIZ_RENDERING_LOG_INFO("handleSchemeNotFound: defaulting");
+      RVIZ_RENDERING_LOG_DEBUG("handleSchemeNotFound: defaulting");
       return original_material->getTechnique(0);
     }
-    RVIZ_RENDERING_LOG_INFO("handleSchemeNotFound: failure");
+    RVIZ_RENDERING_LOG_WARNING("handleSchemeNotFound: failure");
     return nullptr;
   }
 };
