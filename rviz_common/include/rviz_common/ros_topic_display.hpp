@@ -69,11 +69,7 @@ class RVIZ_COMMON_PUBLIC _RosTopicDisplay : public Display
   Q_OBJECT
 
 public:
-  _RosTopicDisplay()
-  : rviz_ros_node_(),
-    qos_profile(10)
-  {
-    qRegisterMetaType<std::shared_ptr<const void>>();
+  _RosTopicDisplay();
 
   /**
    * When overriding this method, the onInitialize() method of this superclass has to be called.

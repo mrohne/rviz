@@ -32,6 +32,9 @@
 
 #include "rviz_rendering/render_system.hpp"
 
+#include <algorithm>
+#include <cctype>
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <map>
@@ -62,8 +65,6 @@ namespace rviz_rendering
 RenderSystem * RenderSystem::instance_ = nullptr;
 int RenderSystem::force_gl_version_ = 0;
 bool RenderSystem::force_no_stereo_ = false;
-
-  // #define __METAL__
 
 // Disable anti aliasing on Windows for now,
 // since it breaks rendering as soon as two render windows are visible
@@ -160,6 +161,48 @@ RenderSystem::forceNoStereo()
 
 namespace
 {
+
+#if defined(__APPLE__)
+enum class SelectedRenderSystem
+{
+  GL3Plus,
+  Metal,
+};
+
+SelectedRenderSystem getSelectedRenderSystem()
+{
+  static const SelectedRenderSystem selected = []() {
+    const char * env = std::getenv("RVIZ_OGRE_RENDER_SYSTEM");
+    if (env && *env != '\0') {
+      std::string value(env);
+      std::transform(
+        value.begin(), value.end(), value.begin(),
+        [](unsigned char c) {return static_cast<char>(std::tolower(c));});
+      if (value == "metal") {
+        return SelectedRenderSystem::Metal;
+      }
+      if (value == "gl3plus" || value == "opengl3+" || value == "opengl 3+") {
+        return SelectedRenderSystem::GL3Plus;
+      }
+      RVIZ_RENDERING_LOG_WARNING_STREAM(
+        "Unknown RVIZ_OGRE_RENDER_SYSTEM='" << env <<
+        "' (expected 'gl3plus' or 'metal'); defaulting to 'gl3plus'.");
+    }
+    return SelectedRenderSystem::GL3Plus;
+  }();
+  return selected;
+}
+
+bool useMetalRenderSystem()
+{
+  return getSelectedRenderSystem() == SelectedRenderSystem::Metal;
+}
+#else
+bool useMetalRenderSystem()
+{
+  return false;
+}
+#endif
 
 // Resolves MSN_SHADERGEN scheme lookups for FFP-only materials by asking the
 // RTShaderSystem to synthesize a shader-based technique from the Default
@@ -259,11 +302,12 @@ RenderSystem::setupShaderGenerator()
     Ogre::RTShader::ShaderGenerator::getSingleton().addSceneManager(sm);
     RVIZ_RENDERING_LOG_INFO_STREAM("Added SceneManager: " << sm->getName() << " of type " << sm->getTypeName());
   }
-#ifndef __METAL__
-  static RvizShaderSchemeResolver scheme_resolver;
-  Ogre::MaterialManager::getSingleton().addListener(&scheme_resolver);
-  Ogre::MaterialManager::getSingleton().setActiveScheme(Ogre::RTShader::ShaderGenerator::DEFAULT_SCHEME_NAME);
-#endif  
+  if (!useMetalRenderSystem()) {
+    static RvizShaderSchemeResolver scheme_resolver;
+    Ogre::MaterialManager::getSingleton().addListener(&scheme_resolver);
+    Ogre::MaterialManager::getSingleton().setActiveScheme(
+      Ogre::RTShader::ShaderGenerator::DEFAULT_SCHEME_NAME);
+  }
 }
 
 void
@@ -303,10 +347,12 @@ RenderSystem::loadOgrePlugins()
   std::filesystem::path plugin_prefix = get_ogre_plugin_directory();
 #if defined _WIN32 && !NDEBUG
   ogre_root_->loadPlugin((plugin_prefix / "RenderSystem_GL_d").string());
-#elif defined __METAL__
-  ogre_root_->loadPlugin((plugin_prefix / "RenderSystem_Metal").string());
 #elif defined __APPLE__
-  ogre_root_->loadPlugin((plugin_prefix / "RenderSystem_GL3Plus").string());
+  if (useMetalRenderSystem()) {
+    ogre_root_->loadPlugin((plugin_prefix / "RenderSystem_Metal").string());
+  } else {
+    ogre_root_->loadPlugin((plugin_prefix / "RenderSystem_GL3Plus").string());
+  }
 #else
   ogre_root_->loadPlugin((plugin_prefix / "RenderSystem_GL").string());
 #endif
@@ -369,13 +415,11 @@ RenderSystem::setupRenderSystem()
   }
   RVIZ_RENDERING_LOG_DEBUG(renderers_msg.substr(0, renderers_msg.length() - 1));
   std::vector<std::string> preferred_renderer_list = {
-#if defined __METAL__
-    "Metal",
-#elif defined __APPLE__
-    "OpenGL 3+",
+#if defined __APPLE__
+    useMetalRenderSystem() ? "Metal" : "OpenGL 3+",
 #else
     "OpenGL",
-#endif    
+#endif
   };
   for (auto renderer_token : preferred_renderer_list) {
     for (const auto renderer : ogre_root_->getAvailableRenderers()) {
@@ -387,8 +431,10 @@ RenderSystem::setupRenderSystem()
   }
 
   if (render_system == nullptr) {
-    throw std::runtime_error("Could not find the opengl rendering subsystem!");
+    throw std::runtime_error("Could not find the requested Ogre rendering subsystem!");
   }
+
+  RVIZ_RENDERING_LOG_INFO_STREAM("Using Ogre RenderSystem: " << render_system->getName());
 
   // We operate in windowed mode by default.
   render_system->setConfigOption("Full Screen", "No");
@@ -601,9 +647,9 @@ RenderSystem::makeRenderWindow(
     setupResources();
     Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
     setupShaderGenerator();
-#ifndef __METAL__
-    Ogre::RTShader::ShaderGenerator::getSingleton().setTargetLanguage("glsl");
-#endif
+    if (!useMetalRenderSystem()) {
+      Ogre::RTShader::ShaderGenerator::getSingleton().setTargetLanguage("glsl");
+    }
     auto& materialManager = Ogre::MaterialManager::getSingleton();
     materialManager.setActiveScheme(Ogre::RTShader::ShaderGenerator::DEFAULT_SCHEME_NAME);
     init = false;

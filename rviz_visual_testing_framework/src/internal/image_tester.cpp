@@ -29,6 +29,8 @@
 
 #include "rviz_visual_testing_framework/internal/image_tester.hpp"
 
+#include <fstream>
+
 #include <gtest/gtest.h>
 
 #include <OgreColourValue.h>

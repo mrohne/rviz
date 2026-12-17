@@ -45,6 +45,7 @@
 
 #include <cstring>
 
+#include <OgreHardwarePixelBuffer.h>  // NOLINT: cpplint cannot handle include order
 #include <OgrePixelFormat.h>  // NOLINT: cpplint cannot handle include order
 #include <OgreTextureManager.h>  // NOLINT: cpplint cannot handle include order
 
@@ -463,11 +464,17 @@ void ROSImageTexture::ensureTexture(uint32_t width, uint32_t height, Ogre::Pixel
       texture_name_, "rviz_rendering",
       Ogre::TEX_TYPE_2D, width, height, num_mips, pixel_format, usage);
   } else {
+#if OGRE_VERSION >= 0x0E0600
+    // In Ogre 14.6+, createInternalResources() transitions LoadingState to LOADED
+    // and freeInternalResources() is private; unload() invokes freeInternalResources().
+    texture_->unload();
+#else
     // freeInternalResources(), not unload(): unload() is a no-op while the
     // LoadingState is UNLOADED (manually created textures are never load()-ed),
     // so createInternalResources() below would short-circuit and silently
     // skip rebuilding the GL texture.
     texture_->freeInternalResources();
+#endif
     texture_->setTextureType(Ogre::TEX_TYPE_2D);
     texture_->setWidth(width);
     texture_->setHeight(height);
